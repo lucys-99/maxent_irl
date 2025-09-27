@@ -36,9 +36,9 @@ Suppose we have access to expert demonstrations—observed behaviors that serve 
 	Here, $\tilde{\zeta}$ are the expert trajectories. The goal is to maximize the log-likelihood of these trajectories under the model's weights and the environment's transition dynamics (especially in stochastic environments).
 - **Derivative of the objective:**
   
-  $\begin{aligned} & \nabla_\theta \log P(\tilde{\zeta} \mid \theta)=\nabla_\theta\left(\log \left(\frac{1}{Z(\theta)} e^{\theta^{\top} f_{\tilde{\zeta}}}\right)\right) \\ & =\nabla_\theta\left(\theta^{\top} f_{\tilde{\zeta}}-\log Z(\theta)\right) \\ & =f_{\tilde{\zeta}}-\nabla_\theta \log Z(\theta)\end{aligned}$
+  $\nabla_\theta \log P(\tilde{\zeta} \mid \theta)=\nabla_\theta\left(\log \left(\frac{1}{Z(\theta)} e^{\theta^{\top} f_{\tilde{\zeta}}}\right)\right) =\nabla_\theta\left(\theta^{\top} f_{\tilde{\zeta}}-\log Z(\theta)\right)  =f_{\tilde{\zeta}}-\nabla_\theta \log Z(\theta)$
 
-  $\begin{aligned} & \nabla_\theta \log Z(\theta)=\frac{1}{Z(\theta)} \nabla_\theta Z(\theta) \\ & =\frac{1}{Z(\theta)} \nabla_\theta\left(\sum_\zeta e^{\theta^{\top} f_\zeta}\right) \\ & =\frac{1}{Z(\theta)} \sum_\zeta\left(e^{\theta^{\top} f_\zeta} f_\zeta\right) \\ & =\sum_\zeta \frac{e^{\theta^{\top} f_\zeta}}{Z(\theta)} f_\zeta \\ & =\sum_\zeta P(\zeta \mid \theta) f_\zeta\end{aligned}$
+  $\nabla_\theta \log Z(\theta)=\frac{1}{Z(\theta)} \nabla_\theta Z(\theta) =\frac{1}{Z(\theta)} \nabla_\theta\left(\sum_\zeta e^{\theta^{\top} f_\zeta}\right) =\frac{1}{Z(\theta)} \sum_\zeta\left(e^{\theta^{\top} f_\zeta} f_\zeta\right) =\sum_\zeta \frac{e^{\theta^{\top} f_\zeta}}{Z(\theta)} f_\zeta =\sum_\zeta P(\zeta \mid \theta) f_\zeta$
 
 	The last term can be rewritten as: $\sum_\zeta P(\zeta \mid \theta, T) f_\zeta = \sum_{s_i} D_{s_i} f_{s_i}$
 	Thus, $\nabla L(\theta) = \tilde{f} - \sum_{s_i} D_{s_i} f_{s_i}$. The only unknown is the state visitation frequencies $D_{s_i}$.
