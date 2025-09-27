@@ -1,0 +1,8 @@
+numpy==1.26.4
+torch==2.0.1
+matplotlib==3.7.1
+gymnasium==0.29.1
+pygame==2.6.1
+stable_baselines3==2.7.0
+seaborn==0.13.2
+huggingface-sb3==3.0

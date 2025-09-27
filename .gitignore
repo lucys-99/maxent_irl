@@ -1,0 +1,10 @@
+results.md
+.vscode
+.venv
+.DS_Store
+__pycache__/
+.python-version
+debug_log*
+*.pkl
+maxent_irl_attempt.py
+maxent_irl.py
